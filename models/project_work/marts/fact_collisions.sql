@@ -41,7 +41,7 @@ classified as (
 )
 
 select
-    c.collision_id as collision_key,
+    {{ dbt_utils.generate_surrogate_key(['c.collision_id']) }} as collision_key,
     c.collision_id,
 
     coalesce(d.date_key, 0) as date_key,
